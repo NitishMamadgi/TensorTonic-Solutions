@@ -8,11 +8,9 @@ def summarize(data: list, axis: int) -> np.ndarray:
 
     mu = np.mean(arr, axis=axis)
     sig = np.std(arr, axis=axis)
-    mn = np.min(arr, axis=axis)
-    mx = np.max(arr, axis=axis)
+    min = np.min(arr, axis=axis)
+    max = np.max(arr, axis=axis)
 
-    return np.stack([mu, sig, mn, mx])
-
-    
+    return np.stack([mu, sig, min, max])
     
     
