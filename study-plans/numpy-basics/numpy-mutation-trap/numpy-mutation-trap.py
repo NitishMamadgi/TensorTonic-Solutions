@@ -4,10 +4,8 @@ def original_and_clipped(data: list, row_idx: int, lo: float, hi: float) -> np.n
     """
     Returns a (2, n) float64 array: original row, then clipped row.
     """
-    arr = np.array(data).astype(np.float64)
+    arr = np.array(data, dtype=np.float64)
 
-    row = arr[row_idx]
-
-    clipped_row = np.clip(row, lo, hi)
-
-    return np.stack([row, clipped_row]).astype(np.float64)
+    arr_row = arr[row_idx]
+    clip = np.clip(arr_row, lo, hi)
+    return np.stack([arr_row, clip])
