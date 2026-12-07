@@ -6,8 +6,6 @@ def sort_with_indices(data: list, axis: int) -> np.ndarray:
     """
     
     arr = np.array(data, dtype=np.float64)
+    return np.stack([np.sort(arr, axis=axis), np.argsort(arr, axis=axis)])
 
-    ag_arr = np.argsort(arr, axis=axis)
-    val_arr = np.take_along_axis(arr, ag_arr, axis=axis)
-
-    return np.stack([val_arr, ag_arr])
+ 
