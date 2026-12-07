@@ -4,7 +4,7 @@ def scale_rows(data: list, weights: list) -> np.ndarray:
     """
     Returns a float64 matrix with each row multiplied by its weight.
     """
-    arr = np.array(data, dtype=np.float64)    #m,n 
-    wei = np.array(weights, dtype=np.float64) #m
+    arr = np.array(data, dtype=np.float64)
+    wei = np.array(weights, dtype=np.float64)
 
-    return np.expand_dims(wei, axis=1)*arr
+    return arr * wei[:, np.newaxis]
