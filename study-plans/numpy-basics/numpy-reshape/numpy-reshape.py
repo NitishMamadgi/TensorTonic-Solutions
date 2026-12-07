@@ -4,16 +4,16 @@ def reshape_array(data: list, operation: str) -> np.ndarray:
     """
     Returns a float64 array with the shape selected by operation.
     """
-    data_array = np.array(data, dtype=np.float64)
-    
+    arr = np.array(data, dtype=np.float64)
+
     if operation=="flatten":
-        return data_array.flatten()
+        return arr.flatten()
 
     elif operation=="transpose":
-        return np.transpose(data_array)
+        return arr.transpose()
 
     elif operation=="add_batch":
-        return np.expand_dims(data_array, axis=0)
-        
+        return np.expand_dims(arr, 0)
+
     else:
         return None
